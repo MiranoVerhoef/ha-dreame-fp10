@@ -74,8 +74,8 @@
         "state": {
           "excellent": "Excellent",
           "good": "Good",
-          "moderate": "Moderate",
-          "poor": "Poor"
+          "moderate_pollution": "Moderate pollution",
+          "heavy_pollution": "Heavy pollution"
         }
       }
     }
