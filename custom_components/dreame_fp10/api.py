@@ -40,7 +40,7 @@ PROP_SERIAL = {"siid": 1, "piid": 5}        # str: serial number, e.g. "U2513U63
 
 # siid 2: Air Purifier Control
 PROP_POWER = {"siid": 2, "piid": 1}         # int: 1=on, 2=standby/off
-PROP_MODE = {"siid": 2, "piid": 3}          # int: 0=Smart, 2=Sleep, 3=Customize, 4=Pet (all verified live)
+PROP_MODE = {"siid": 2, "piid": 3}          # int: 0=Smart, 2=Sleep, 3=Custom, 4=Pet (all verified live)
 PROP_FAN_SPEED = {"siid": 2, "piid": 4}     # int: 1-10 fan speed level (8 observed live; app has 10 steps)
 
 # siid 3: Environment Sensors — differs from AP10: piids 2-10 don't exist on FP10
@@ -70,7 +70,7 @@ POLL_BATCHES = [
     [PROP_DEVICE_LOCATION, PROP_CHILD_LOCK, PROP_LIGHT_BRIGHTNESS, PROP_LIGHT_BREATHING, PROP_KEYPRESS_TONE, PROP_TIMER],
 ]
 
-# Mode enum — the FP10 app shows 4 modes: Smart, Sleep, Customize, Pet.
+# Mode enum — the FP10 app shows 4 modes: Smart, Sleep, Custom, Pet.
 # Values follow the AP10 enum (0=AI, 1=Strong, 2=Sleep, 3=Custom, 4=Pet)
 # minus Strong, which the FP10 doesn't have; the probe read 0 in the app's
 # default Smart mode. Confirm the rest via the watch tool.
@@ -79,8 +79,10 @@ MODE_SLEEP = 2
 MODE_CUSTOM = 3
 MODE_PET = 4
 
-MODE_NAMES = {MODE_SMART: "Smart", MODE_SLEEP: "Sleep", MODE_CUSTOM: "Customize", MODE_PET: "Pet"}
+MODE_NAMES = {MODE_SMART: "Smart", MODE_SLEEP: "Sleep", MODE_CUSTOM: "Custom", MODE_PET: "Pet"}
 MODE_NAME_TO_VALUE = {v: k for k, v in MODE_NAMES.items()}
+# Earlier versions called Custom "Customize"; keep old automations working.
+MODE_NAME_TO_VALUE["Customize"] = MODE_CUSTOM
 TIMER_MIN_HOURS = 0
 TIMER_MAX_HOURS = 12
 
@@ -442,7 +444,7 @@ class DreameAirPurifier:
         """Turn off: real standby, or Sleep mode at minimum speed (sleep behaviour).
 
         Speed is written FIRST: a manual speed write can bounce the device
-        into Customize mode, so Sleep must be the last write.
+        into Custom mode, so Sleep must be the last write.
         """
         if self.off_behavior == "standby":
             return self.set_power(False)
@@ -464,6 +466,12 @@ class DreameAirPurifier:
         if ok:
             self._fan_speed = speed
         return ok
+
+    def set_fan_level(self, level: int) -> bool:
+        """Manual fan level 1-10, which only exists in Custom mode (the app's slider)."""
+        if self._mode != MODE_CUSTOM and not self.set_mode(MODE_CUSTOM):
+            return False
+        return self.set_fan_speed(level)
 
     def set_fan_speed_percent(self, percent: int) -> bool:
         if percent <= 0:

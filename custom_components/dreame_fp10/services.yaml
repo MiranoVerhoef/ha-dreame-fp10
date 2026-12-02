@@ -24,7 +24,7 @@ set_mode:
           options:
             - Smart
             - Sleep
-            - Customize
+            - Custom
             - Pet
 set_fan_level:
   target:

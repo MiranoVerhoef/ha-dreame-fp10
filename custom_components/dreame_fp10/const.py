@@ -15,4 +15,4 @@ OFF_SLEEP = "sleep"
 OFF_STANDBY = "standby"
 OFF_BEHAVIORS = [OFF_SLEEP, OFF_STANDBY]
 
-PRESET_MODES = ["Smart", "Sleep", "Customize", "Pet"]
+PRESET_MODES = ["Smart", "Sleep", "Custom", "Pet"]

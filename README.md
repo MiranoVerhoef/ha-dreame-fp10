@@ -11,9 +11,9 @@ Custom Home Assistant integration for the **Dreame FP10 Air Purifier** (model `d
 
 ### Fan Entity
 - **Power on/off** — "Off" puts the purifier in standby; it stays cloud-connected and can be woken again (Sleep-mode soft-off available as an option)
-- **Preset modes** — Smart, Sleep, Customize, Pet (all values verified against a live FP10)
+- **Preset modes** — Smart, Sleep, Custom, Pet (all values verified against a live FP10)
 - **Fan speed** — 10 speed levels (10% steps in HA)
-- Setting fan speed automatically switches to Customize mode
+- Setting fan speed automatically switches to Custom mode
 
 ### Automation Actions
 The integration adds its own actions, listed under **Dreame FP10 Air Purifier** in the automation editor: **Standby**, **Wake**, **Set mode**, **Set fan level** (1–10) and **Set off timer** (0–12 h). They read more clearly than the generic fan, select and number actions.
@@ -29,7 +29,8 @@ The integration adds its own actions, listed under **Dreame FP10 Air Purifier** 
 - **Device Location**
 
 ### Controls
-- **Mode select** — switch Smart / Sleep / Customize / Pet directly (also available as fan preset modes)
+- **Mode select** — switch Smart / Sleep / Custom / Pet directly (also available as fan preset modes)
+- **Fan level** — a 1–10 slider, like the bar the app shows in Custom mode; moving it switches the purifier to Custom
 - **Switches** — Child Lock, Keypress Tone
 - **Number** — Off Timer (0–12 hours)
 - **Button** — HEPA Filter Reset
@@ -80,7 +81,7 @@ Mapped by live read-only probes of a real FP10 (`dreame.airp.u2513`, firmware 20
 | 1 | 4 | Firmware Revision | string, e.g. "2062" | live-read |
 | 1 | 5 | Serial Number | string | live-read |
 | 2 | 1 | Power | 1=on, 2=standby | live-read |
-| 2 | 3 | Mode | 0=Smart, 2=Sleep, 3=Customize, 4=Pet | **verified** — all four observed live |
+| 2 | 3 | Mode | 0=Smart, 2=Sleep, 3=Custom, 4=Pet | **verified** — all four observed live |
 | 2 | 4 | Fan Speed | 1–10 | **verified** — level 8 observed live |
 | 3 | 11 | Air Quality Level | numeric index | plausible — read 0 with clean air |
 | 3 | 12 | PM2.5 | µg/m³ | **confirmed** — tracked the app across reads (8 → 10) |
