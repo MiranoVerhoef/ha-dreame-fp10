@@ -15,5 +15,18 @@
       "invalid_auth": "Invalid credentials",
       "no_devices": "No air purifiers found on this account"
     }
+  },
+  "entity": {
+    "sensor": {
+      "air_quality": {
+        "name": "Air Quality",
+        "state": {
+          "excellent": "Excellent",
+          "good": "Good",
+          "moderate": "Moderate",
+          "poor": "Poor"
+        }
+      }
+    }
   }
 }

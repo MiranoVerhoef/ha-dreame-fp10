@@ -42,11 +42,25 @@ class DreamePM25Sensor(DreameBaseSensor):
     @property
     def native_value(self): return self._purifier.pm25
 
+# Air quality level (3,11) as the app shows it. 0 = Excellent is confirmed
+# against the app; 1-3 follow the app chart's four colour bands
+# (green/yellow/orange/red) and still need confirming.
+AIR_QUALITY_LEVELS = {0: "excellent", 1: "good", 2: "moderate", 3: "poor"}
+
 class DreameAirQualitySensor(DreameBaseSensor):
     _attr_icon = "mdi:air-filter"
-    def __init__(self, coordinator, purifier): super().__init__(coordinator, purifier, "air_quality", "Air Quality Level")
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = list(AIR_QUALITY_LEVELS.values())
+    _attr_translation_key = "air_quality"
+    def __init__(self, coordinator, purifier): super().__init__(coordinator, purifier, "air_quality", "Air Quality")
     @property
-    def native_value(self): return self._purifier.air_quality_level
+    def native_value(self):
+        level = self._purifier.air_quality_level
+        if level not in AIR_QUALITY_LEVELS:
+            _LOGGER.debug("Unmapped air quality level %s", level)
+        return AIR_QUALITY_LEVELS.get(level)
+    @property
+    def extra_state_attributes(self): return {"level": self._purifier.air_quality_level}
 
 class DreameFilterLifeSensor(DreameBaseSensor):
     _attr_state_class = SensorStateClass.MEASUREMENT
