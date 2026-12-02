@@ -5,7 +5,7 @@ from homeassistant import config_entries
 from homeassistant.const import CONF_USERNAME, CONF_PASSWORD
 from homeassistant.core import callback
 from .api import DreameCloudAPI
-from .const import DOMAIN, CONF_COUNTRY, COUNTRY_OPTIONS, CONF_OFF_BEHAVIOR, OFF_SLEEP, OFF_BEHAVIORS
+from .const import DOMAIN, CONF_COUNTRY, COUNTRY_OPTIONS, CONF_OFF_BEHAVIOR, OFF_STANDBY, OFF_BEHAVIORS
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -45,7 +45,7 @@ class DreameFP10OptionsFlow(config_entries.OptionsFlow):
     async def async_step_init(self, user_input=None):
         if user_input is not None:
             return self.async_create_entry(title="", data=user_input)
-        current = self.config_entry.options.get(CONF_OFF_BEHAVIOR, OFF_SLEEP)
+        current = self.config_entry.options.get(CONF_OFF_BEHAVIOR, OFF_STANDBY)
         return self.async_show_form(
             step_id="init",
             data_schema=vol.Schema({

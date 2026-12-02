@@ -6,7 +6,7 @@ from homeassistant.const import CONF_USERNAME, CONF_PASSWORD, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from .api import DreameCloudAPI, DreameAirPurifier
-from .const import DOMAIN, SCAN_INTERVAL, CONF_COUNTRY, CONF_OFF_BEHAVIOR, OFF_SLEEP
+from .const import DOMAIN, SCAN_INTERVAL, CONF_COUNTRY, CONF_OFF_BEHAVIOR, OFF_STANDBY
 
 _LOGGER = logging.getLogger(__name__)
 PLATFORMS = [Platform.FAN, Platform.LIGHT, Platform.SELECT, Platform.SENSOR, Platform.SWITCH, Platform.NUMBER, Platform.BUTTON]
@@ -19,7 +19,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     if not devices:
         return False
     purifiers = [DreameAirPurifier(api, d) for d in devices]
-    off_behavior = entry.options.get(CONF_OFF_BEHAVIOR, OFF_SLEEP)
+    off_behavior = entry.options.get(CONF_OFF_BEHAVIOR, OFF_STANDBY)
     for p in purifiers:
         p.off_behavior = off_behavior
 
