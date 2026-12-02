@@ -314,8 +314,8 @@ class DreameAirPurifier:
         self._timer_hours = 0
         self._available = True
         self._seen_props = set()
-        # "standby" (default) or "sleep" — see const.CONF_OFF_BEHAVIOR
-        self.off_behavior = "standby"
+        # "sleep" (default) or "standby" — see const.CONF_OFF_BEHAVIOR
+        self.off_behavior = "sleep"
 
     @property
     def unique_id(self): return self._mac.replace(":", "").lower()
