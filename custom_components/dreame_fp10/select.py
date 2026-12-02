@@ -12,7 +12,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
     async_add_entities([DreameModeSelect(data["coordinator"], p) for p in data["purifiers"]])
 
 class DreameModeSelect(CoordinatorEntity, SelectEntity):
-    """Direct mode control: Smart / Sleep / Customize / Pet (mirrors the fan's preset mode)."""
+    """Direct mode control: Smart / Sleep / Custom / Pet (mirrors the fan's preset mode)."""
     _attr_has_entity_name = True
     _attr_name = "Mode"
     _attr_icon = "mdi:tune-variant"
