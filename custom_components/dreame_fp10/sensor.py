@@ -42,10 +42,10 @@ class DreamePM25Sensor(DreameBaseSensor):
     @property
     def native_value(self): return self._purifier.pm25
 
-# Air quality level (3,11) as the app shows it. 0 = Excellent is confirmed
-# against the app; 1-3 follow the app chart's four colour bands
-# (green/yellow/orange/red) and still need confirming.
-AIR_QUALITY_LEVELS = {0: "excellent", 1: "good", 2: "moderate", 3: "poor"}
+# Air quality level (3,11) with the app's four labels (Indoor Air Data ->
+# Data Explanation). 0 = Excellent is confirmed against the app; 1-3 assume
+# the labels' order (green / yellow / orange / red), not yet observed.
+AIR_QUALITY_LEVELS = {0: "excellent", 1: "good", 2: "moderate_pollution", 3: "heavy_pollution"}
 
 class DreameAirQualitySensor(DreameBaseSensor):
     _attr_icon = "mdi:air-filter"

@@ -21,7 +21,7 @@ Custom Home Assistant integration for the **Dreame FP10 Air Purifier** (model `d
 
 ### Sensors
 - **PM2.5** — real-time particulate matter (µg/m³)
-- **Air Quality** — Excellent / Good / Moderate / Poor, as the app shows it (raw level in the `level` attribute)
+- **Air Quality** — Excellent / Good / Moderate pollution / Heavy pollution, as the app shows it (raw level in the `level` attribute)
 - **HEPA Filter Life / Days Left / Hours Used**
 - **Device Location**
 
@@ -81,7 +81,7 @@ Mapped by live read-only probes of a real FP10 (`dreame.airp.u2513`, firmware 20
 | 2 | 1 | Power | 1=on, 2=standby | live-read |
 | 2 | 3 | Mode | 0=Smart, 2=Sleep, 3=Customize, 4=Pet | **verified** — all four observed live |
 | 2 | 4 | Fan Speed | 1–10 | **verified** — level 8 observed live |
-| 3 | 11 | Air Quality Level | 0=Excellent (1=Good, 2=Moderate, 3=Poor assumed from the app chart) | **verified** for 0 — app showed Excellent |
+| 3 | 11 | Air Quality Level | 0=Excellent (1=Good, 2=Moderate pollution, 3=Heavy pollution: the app's labels, order assumed) | **verified** for 0 — app showed Excellent |
 | 3 | 12 | PM2.5 | µg/m³ | **confirmed** — tracked the app across reads (8 → 10) |
 | 3 | 13 | PM2.5 display string | e.g. "PM2.5-10" | live-read, not polled |
 | 4 | 1 | Filter Life | 0–100% | live-read (98) |
