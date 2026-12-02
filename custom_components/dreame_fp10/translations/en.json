@@ -66,5 +66,18 @@
         }
       }
     }
+  },
+  "entity": {
+    "sensor": {
+      "air_quality": {
+        "name": "Air Quality",
+        "state": {
+          "excellent": "Excellent",
+          "good": "Good",
+          "moderate": "Moderate",
+          "poor": "Poor"
+        }
+      }
+    }
   }
 }
